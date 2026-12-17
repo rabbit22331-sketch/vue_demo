@@ -15,8 +15,55 @@ img {
   height: auto;
   display: block;
 }
+.outerWrap {
+  overflow-x: hidden;
+}
 .wrap {
   width: 100%;
   max-width: 1500px;
   padding: 0 50px;
+}
+.titleBox {
+  margin-bottom: 40px;
+  .title {
+    font-size: $h1Size;
+    font-weight: 600;
+    &::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 3px;
+      background-color: $mainColor;
+      margin: 20px 0;
+    }
+  }
+  .text {
+    font-size: $h4Size;
+    line-height: 1.5;
+  }
+}
+[class*="Item"] {
+  position: relative;
+  .linkWrap {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+  }
+}
+.formBox {
+  .label {
+    font-size: $h3Size;
+    margin-bottom: 5px;
+  }
+  input,
+  select,
+  textarea {
+    padding: 5px 10px;
+    width: 100%;
+    font-size: $h4Size;
+    border-radius: 5px;
+  }
+  textarea {
+    resize: none;
+  }
 }
