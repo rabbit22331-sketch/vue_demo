@@ -89,3 +89,28 @@ img {
 .content {
   line-height: 1.8;
 }
+.classBox {
+  .classList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 10px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    .classTitle {
+      display: block;
+      padding: 5px 10px;
+      border-radius: 5px;
+      background: #ccc;
+      line-height: 1.5;
+      letter-spacing: 0.7px;
+      transition:
+        background 0.5s,
+        color 0.5s;
+      @include hover {
+        background: $mainColor;
+        color: #fff;
+      }
+    }
+  }
+}

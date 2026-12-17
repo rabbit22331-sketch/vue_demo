@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import Contact from "@/components/frontend/general/contact.vue";
+import NewsList from "@/components/frontend/general/newslist.vue";
 //假資料
 const aboutData = ref({
   title: "關於我們",
@@ -81,22 +82,7 @@ const newsData = ref([
             執行永續流量創新供應效率會員營運供應策略定價消費者營運庫存市場。回購價值整合會員創新團隊服務體驗創新客群客群執行電商效率。整合行銷市場回購團隊品牌電商消費者供應策略內容。經銷效率數據需求社群口碑數據創新電商行銷流量需求。
           </div>
         </div>
-        <div class="newsList">
-          <div class="newsItem" v-for="news in newsData">
-            <a class="linkWrap" href="#"></a>
-            <div class="item">
-              <div class="dateBox">
-                <div class="date">{{ news.date.split("-")[2] }}</div>
-                <div class="ym">
-                  {{ news.date.split("-")[0] }} /
-                  {{ news.date.split("-")[1] }}
-                </div>
-              </div>
-              <div class="title">{{ news.title }}</div>
-              <div class="text">{{ news.desc }}</div>
-            </div>
-          </div>
-        </div>
+        <NewsList :news-data="newsData" />
       </div>
     </div>
   </section>
@@ -176,46 +162,6 @@ const newsData = ref([
 .newsArea {
   padding: 120px 0;
   background: url(../../assets/images/newsBg.jpg) center/cover;
-  .newsList {
-    .newsItem {
-      margin: 10px 0;
-      &:first-child {
-        margin-top: 0;
-      }
-      &:last-child {
-        margin-bottom: 0;
-      }
-      .item {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        border-bottom: 1px solid #555;
-        padding: 5px 0;
-      }
-      .dateBox {
-        width: 120px;
-        display: flex;
-        align-items: end;
-        justify-content: center;
-        gap: 5px;
-        .date {
-          font-size: $h3Size;
-          color: $mainColor;
-          width: 30px;
-        }
-        .ym {
-          font-size: $h6Size;
-        }
-      }
-      .title {
-        width: 200px;
-      }
-      .text {
-        flex: 1;
-        min-width: 0;
-      }
-    }
-  }
 }
 .contactArea {
   padding: 120px 0;
