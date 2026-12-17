@@ -9,4 +9,44 @@ const aboutData = ref({
 </script>
 <template>
   <Banner :banner-data="aboutData.banner" />
+  <section class="aboutArea">
+    <div class="wrap">
+      <div class="aboutBox">
+        <div class="title">{{ aboutData.title }}</div>
+        <div class="content" v-html="aboutData.desc"></div>
+      </div>
+    </div>
+  </section>
 </template>
+<style scoped lang="scss">
+.aboutArea {
+  padding: 120px 0;
+}
+.title {
+  font-size: $h1Size;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 2px;
+  &::before,
+  &::after {
+    content: "";
+    display: block;
+  }
+  &::before {
+    position: absolute;
+    z-index: 1;
+    bottom: -1px;
+    left: 0;
+    height: 3px;
+    width: 60px;
+    background-color: $mainColor;
+  }
+  &:after {
+    width: 100%;
+    height: 1px;
+    background-color: #ccc;
+    margin: 20px 0 0;
+  }
+}
+</style>
