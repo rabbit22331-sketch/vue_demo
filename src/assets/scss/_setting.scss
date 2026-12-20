@@ -15,3 +15,8 @@ $h6Size: 16px;
     }
   }
 }
+@mixin oneLine {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

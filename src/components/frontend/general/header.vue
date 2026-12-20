@@ -24,7 +24,9 @@ onUnmounted(() => {
   <header :class="{ scrollDown: isScrollDown }">
     <div class="wrap">
       <figure class="logo">
-        <img src="/images/logo.png" width="250" height="83" alt="logo" />
+        <RouterLink to="/">
+          <img src="/images/logo.png" width="250" height="83" alt="logo" />
+        </RouterLink>
       </figure>
       <nav class="menuList">
         <div class="menuItem" v-for="item in menuList" :key="item.menu">

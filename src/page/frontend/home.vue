@@ -86,11 +86,7 @@ const newsData = ref([
       </div>
     </div>
   </section>
-  <section class="contactArea">
-    <div class="wrap">
-      <Contact />
-    </div>
-  </section>
+  <Contact />
 </template>
 <style scoped lang="scss">
 .bannerArea {
@@ -164,7 +160,6 @@ const newsData = ref([
   background: url(../../assets/images/newsBg.jpg) center/cover;
 }
 .contactArea {
-  padding: 120px 0;
   background: url(../../assets/images/contactBg.jpg) center/cover;
   position: relative;
   &::before {

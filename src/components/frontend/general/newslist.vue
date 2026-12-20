@@ -36,6 +36,11 @@ defineProps<{
     &:last-child {
       margin-bottom: 0;
     }
+    @include hover {
+      .title {
+        color: $mainColor;
+      }
+    }
     .item {
       display: flex;
       align-items: center;
@@ -59,11 +64,14 @@ defineProps<{
       }
     }
     .title {
-      width: 200px;
+      width: 400px;
+      transition: color 0.5s;
+      @include oneLine;
     }
     .text {
       flex: 1;
       min-width: 0;
+      @include oneLine;
     }
   }
 }
