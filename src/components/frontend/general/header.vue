@@ -24,7 +24,7 @@ onUnmounted(() => {
   <header :class="{ scrollDown: isScrollDown }">
     <div class="wrap">
       <figure class="logo">
-        <RouterLink to="/">
+        <RouterLink :to="{ name: 'Home' }">
           <img src="/images/logo.png" width="250" height="83" alt="logo" />
         </RouterLink>
       </figure>
