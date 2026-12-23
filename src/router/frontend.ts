@@ -1,6 +1,7 @@
 import frontLayout from "@/layout/frontendLayout.vue";
+import type { RouteRecordRaw } from "vue-router";
 
-const routers = [
+const routers: RouteRecordRaw[] = [
   {
     path: "/",
     component: frontLayout,

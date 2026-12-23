@@ -1,5 +1,6 @@
 import backLayout from "@/layout/backendLayout.vue";
-const routers = [
+import type { RouteRecordRaw } from "vue-router";
+const routers: RouteRecordRaw[] = [
   {
     path: "/admin",
     component: backLayout,
