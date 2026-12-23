@@ -7,6 +7,9 @@ const year = new Date().getFullYear();
   </footer>
 </template>
 <style scoped lang="scss">
+footer {
+  padding: 10px 0;
+}
 .copyright {
   font-size: $h6Size;
   text-align: center;
