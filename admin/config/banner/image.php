@@ -1,0 +1,10 @@
+<?php
+$imageList=[
+    [
+        title=>"廣告橫幅",
+        path=>"banner/",
+        hasDeleteBtn=>false,//是否有刪除按鈕
+        required=>true,//是否必填
+    ],
+]
+?>
