@@ -1,0 +1,12 @@
+<?php
+$tableList=[
+    "account",
+    "about",
+    "banner",
+    "news",
+    "contact",
+    "images",
+    "token",
+    "error_record"
+];
+?>
