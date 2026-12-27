@@ -15,9 +15,9 @@ $tableSetting=[
         "name"=>"data_index_intro",
         "type" => "",
         "htmltag" => "textarea",
-        "limit" => "500",
+        "limit" => 500,
         "placeholder"=>"請輸入首頁簡述",
-        "required" => flase,
+        "required" => false,
         "hasEditor"=>false,
     ],
     [

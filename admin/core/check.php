@@ -1,7 +1,18 @@
 <?php
+header('Content-Type: application/json; charset=utf-8');
+require_once __DIR__ . '/../../vendor/autoload.php';
 $column=$_POST;
-$error=[];
+if(empty($column)){
+    echo json_encode([
+        "success"=>false,
+        "error"=>"表單不可為空"
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 function checkForm(array $setting, array $column){
+    $error=[];
+    $config = HTMLPurifier_Config::createDefault();
+    $purifier = new HTMLPurifier($config);
     //字串的trim處理
     foreach($column as $key => $value){
         if(is_string($value)){
@@ -12,26 +23,66 @@ function checkForm(array $setting, array $column){
     $extra=array_diff_key($column,$setting);
     $missing=array_diff_key($setting,$column);
     if(!empty($extra) || !empty($missing)){
-        $error[]="送出的欄位數量錯誤";
-        return;
+        http_response_code(400);
+        echo json_encode([
+            "success"=>false,
+            "error"=>"欄位數量不一致"
+        ],JSON_UNESCAPED_UNICODE);
+        exit;
     }
     //檢查必填欄位
     foreach($setting as $setKey =>$setValue){
         $columnTitle=$setValue['title'];
-        if(empty($column[$setKey]) && $setValue["required"]==true){
+        if($column[$setKey]==="" && $setValue["required"]){
             $error[]="{$columnTitle} 必填";
         }
     }
     //安全性檢查
     foreach($setting as $setKey =>$setValue){
-        //沒有就跳過
-        if(!isset($column[$setKey])) continue;
         $value=$column[$setKey];
+        //檢查資料型態
+        if(!is_string($value)){
+            $error[]="{$setValue['title']}格式錯誤";
+            continue;
+        }
         //字數限制
-        if(isset($setValue["limit"]) && mb_strlen($value)>$setValue["limit"]){
+        if($setValue["limit"]!=="" && mb_strlen($value)>$setValue["limit"]){
             $error[]="不可超過字數限制";
+        }
+        //檢查編輯器
+        if($setValue["hasEditor"]){
+            $column[$setKey] = $purifier->purify($value);
+        }
+        if($value!==""){
+            switch($setValue["type"]){
+                case "email":
+                    if(!filter_var($value,  FILTER_VALIDATE_EMAIL)){
+                        $error[]="{$setValue['title']} 格式錯誤";
+                    }
+                    break;
+                case "tel":
+                    if(!preg_match('/^[0-9+\-\s()]+$/', $value)){
+                        $error[]="{$setValue['title']} 格式錯誤";
+                    }
+                    break;
+                default:
+                    break;
+            }
         }
 
     }
+    return [
+        "error"=>$error,
+        "column"=>$column
+    ];
 }
+$result=checkForm($tableSetting,$column);
+if(!empty($result["error"])){
+    echo json_encode([
+        "success"=>false,
+        "error"=>$result["error"]
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+$column=$result['column'];
 ?>
