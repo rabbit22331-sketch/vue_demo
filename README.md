@@ -1,42 +1,74 @@
-# vue_demo
+Vue 3 + PHP 8 後台管理系統
 
-This template should help get you started developing with Vue 3 in Vite.
+一、專案狀態：專案開發中
 
-## Recommended IDE Setup
+二、專案環境：本機開發（面試會自帶筆電）
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+三、專案目的：為了練習沒使用過的vue、重新熟悉後端php程式及學習新的php8語法(包含但不限於：pdo、oop)、熟悉前後端分離Api串接
 
-## Recommended Browser Setup
+四、使用技術:
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+［ Frondend ］
 
-## Type Support for `.vue` Imports in TS
+1.vue3
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+2.TypeSrcipt
 
-## Customize configuration
+3.Scss
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+4.Vite
 
-## Project Setup
+5.Vue Router
 
-```sh
-npm install
-```
 
-### Compile and Hot-Reload for Development
 
-```sh
-npm run dev
-```
+［ Backend ］
 
-### Type-Check, Compile and Minify for Production
+1.php8
 
-```sh
-npm run build
-```
+2.PDO
+
+3.OOP
+
+4.MySQL
+
+
+
+五、目前功能：
+
+［ 已完成 ］
+
+1.前端-靜態網站(暫時已假資料呈現)
+
+2.前端-後台基本結構(header、footer跟側選單)
+
+3.後端-資料表及欄位設定
+
+4.後端-欄位檢查的核心程式
+
+5.後端-主資料的新增修改及刪除的核心程式
+
+
+
+［ 未完成 ］
+
+1.前端-各單元列表頁及詳細頁樣式與結構及Api串接
+
+2.前端-錯誤提示彈窗與表單驗證
+
+3.前端-載入狀態與回饋
+
+4.後端-各單元Api與格式統一
+
+5.後端-登入與狀態管理
+
+6.後端-資安檢查
+
+7.後端-例外處理與錯誤紀錄
+
+8.其他-測試資料建立與功能測試
+
+9.其他-可能的擴充
+
+
+
