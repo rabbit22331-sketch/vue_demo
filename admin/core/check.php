@@ -1,5 +1,4 @@
 <?php
-header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/../../vendor/autoload.php';
 $column=$_POST;
 if(empty($column)){
@@ -85,4 +84,9 @@ if(!empty($result["error"])){
     exit;
 }
 $column=$result['column'];
+
+//圖片
+if(isset($_FILES) && !empty($_FILES)){ 
+    include "./image_check.php";
+}
 ?>
