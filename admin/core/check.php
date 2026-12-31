@@ -1,4 +1,5 @@
 <?php
+/* 要想一下錯誤回傳是否統一 */
 require_once __DIR__ . '/../../vendor/autoload.php';
 $column=$_POST;
 if(empty($column)){
@@ -7,6 +8,9 @@ if(empty($column)){
         "error"=>"表單不可為空"
     ], JSON_UNESCAPED_UNICODE);
     exit;
+}
+if(isset($imageList) && isset($_FILES) && !empty($_FILES)){
+    include "./image_check.php";
 }
 function checkForm(array $setting, array $column){
     $error=[];
@@ -85,8 +89,6 @@ if(!empty($result["error"])){
 }
 $column=$result['column'];
 
-//圖片
-if(isset($_FILES) && !empty($_FILES)){ 
-    include "./image_check.php";
-}
+    
+
 ?>
